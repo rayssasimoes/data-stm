@@ -1,0 +1,9 @@
+{
+  "name": "DataSTM — Transparência Santarém",
+  "short_name": "DataSTM",
+  "description": "Acompanhamento de políticos, projetos de lei, diárias e obras de Santarém-PA.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f2f2",
+  "theme_color": "366347"
+}

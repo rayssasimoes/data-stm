@@ -1,0 +1,36 @@
+# Environment files
+**/.env
+**/.env.local
+**/.env.*.local
+!/.env.example
+!/backend/.env.example
+!/frontend/.env.example
+
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/build/
+**/.vite/
+
+# Python and ETL
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+**/tmp/
+**/temp/
+**/temporary-data/
+*.zip
+*.csv
+
+# Local notes
+/anotacoes.txt
+
+# System and editor files
+.DS_Store
+Thumbs.db
+*.log
+
+# Keep the official Executive photos available for API deployment.
+!backend/src/assets/fotos/
+!backend/src/assets/fotos/**

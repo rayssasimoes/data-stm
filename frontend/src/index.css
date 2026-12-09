@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-warm-neutral: #F8FAFC;
+
+  --color-wine-50: var(--color-warm-neutral);
+  --color-wine-100: #EEEAE7;
+  --color-wine-200: #DBCFCE;
+  --color-wine-300: #C8A5A9;
+  --color-wine-400: #AF7784;
+  --color-wine-500: #984B5E;
+  --color-wine-600: #87364D;
+  --color-wine-700: #7A2238;
+  --color-wine-800: #5E1A2C;
+  --color-wine-900: #421321;
+  --color-wine-950: #2D0D17;
+
+  --color-petroleum-50: #EDF2F5;
+  --color-petroleum-100: #D7E1E9;
+  --color-petroleum-200: #B2C6D4;
+  --color-petroleum-300: #86A5B9;
+  --color-petroleum-400: #5E879F;
+  --color-petroleum-500: #3D6A85;
+  --color-petroleum-600: #315773;
+  --color-petroleum-700: #284964;
+  --color-petroleum-800: #203E56;
+  --color-petroleum-900: #1C3D5A;
+  --color-petroleum-950: #142C42;
+
+  --color-mustard-50: var(--color-warm-neutral);
+  --color-mustard-100: #F2EBD9;
+  --color-mustard-200: #E7D7AE;
+  --color-mustard-300: #D7B96F;
+  --color-mustard-400: #D0A84A;
+  --color-mustard-500: #C9972E;
+  --color-mustard-600: #A87D26;
+  --color-mustard-700: #85611F;
+  --color-mustard-800: #614719;
+  --color-mustard-900: #433112;
+  --color-mustard-950: #2D210D;
+
+  --color-graphite-50: var(--color-warm-neutral);
+  --color-graphite-100: rgb(230 229 230);
+  --color-graphite-200: rgb(205 203 204);
+  --color-graphite-300: rgb(180 177 179);
+  --color-graphite-400: rgb(155 151 153);
+  --color-graphite-500: rgb(130 125 128);
+  --color-graphite-600: rgb(104 100 102);
+  --color-graphite-700: rgb(78 75 77);
+  --color-graphite-800: rgb(52 50 51);
+  --color-graphite-900: rgb(26 25 26);
+  --color-graphite-950: rgb(18 17 18);
+
+  /* Legacy utility aliases keep existing components on the new palette. */
+  --color-muted-teal-50: var(--color-wine-50);
+  --color-muted-teal-100: var(--color-wine-100);
+  --color-muted-teal-200: var(--color-wine-200);
+  --color-muted-teal-300: var(--color-wine-300);
+  --color-muted-teal-400: var(--color-wine-400);
+  --color-muted-teal-500: var(--color-wine-500);
+  --color-muted-teal-600: var(--color-wine-600);
+  --color-muted-teal-700: var(--color-wine-700);
+  --color-muted-teal-800: var(--color-wine-800);
+  --color-muted-teal-900: var(--color-wine-900);
+  --color-muted-teal-950: var(--color-wine-950);
+
+  --color-teal-50: var(--color-wine-50);
+  --color-teal-100: var(--color-wine-100);
+  --color-teal-200: var(--color-wine-200);
+  --color-teal-300: var(--color-wine-300);
+  --color-teal-400: var(--color-wine-400);
+  --color-teal-500: var(--color-wine-500);
+  --color-teal-600: var(--color-wine-600);
+  --color-teal-700: var(--color-wine-700);
+  --color-teal-800: var(--color-wine-800);
+  --color-teal-900: var(--color-wine-900);
+  --color-teal-950: var(--color-wine-950);
+
+  --color-amber-50: var(--color-mustard-50);
+  --color-amber-100: var(--color-mustard-100);
+  --color-amber-200: var(--color-mustard-200);
+  --color-amber-300: var(--color-mustard-300);
+  --color-amber-400: var(--color-mustard-400);
+  --color-amber-500: var(--color-mustard-500);
+  --color-amber-600: var(--color-mustard-600);
+  --color-amber-700: var(--color-mustard-700);
+  --color-amber-800: var(--color-mustard-800);
+  --color-amber-900: var(--color-mustard-900);
+  --color-amber-950: var(--color-mustard-950);
+
+  /* Error backgrounds stay neutral; borders and text use the wine scale. */
+  --color-red-50: var(--color-warm-neutral);
+  --color-red-100: var(--color-wine-100);
+  --color-red-200: var(--color-wine-200);
+  --color-red-300: var(--color-wine-300);
+  --color-red-400: var(--color-wine-400);
+  --color-red-500: var(--color-wine-500);
+  --color-red-600: var(--color-wine-600);
+  --color-red-700: var(--color-wine-700);
+  --color-red-800: var(--color-wine-800);
+  --color-red-900: var(--color-wine-900);
+  --color-red-950: var(--color-wine-950);
+
+  --color-slate-50: var(--color-warm-neutral);
+  --color-slate-100: var(--color-graphite-100);
+  --color-slate-200: var(--color-graphite-200);
+  --color-slate-300: var(--color-graphite-300);
+  --color-slate-400: var(--color-graphite-400);
+  --color-slate-500: var(--color-graphite-500);
+  --color-slate-600: var(--color-graphite-600);
+  --color-slate-700: var(--color-graphite-700);
+  --color-slate-800: var(--color-graphite-800);
+  --color-slate-900: var(--color-graphite-900);
+  --color-slate-950: var(--color-graphite-950);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 220ms ease-out both;
+}
+
+@keyframes politicosDropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.politicos-dropdown-enter {
+  animation: politicosDropdownEnter 160ms ease-out both;
+}
+
+@keyframes politicoTabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.politico-tab-enter {
+  animation: politicoTabEnter 180ms ease-out both;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-fade-in {
+  animation: tabFadeIn 200ms ease-out both;
+}
+
+@keyframes politicoLightboxEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.politico-lightbox-enter {
+  animation: politicoLightboxEnter 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .politicos-dropdown-enter,
+  .politico-tab-enter,
+  .tab-fade-in,
+  .politico-lightbox-enter {
+    animation: none;
+  }
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-petroleum-200) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-petroleum-200);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-petroleum-400);
+}
+
+.custom-scrollbar::-webkit-scrollbar-button {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
