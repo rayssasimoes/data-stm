@@ -11,6 +11,7 @@
 **/dist/
 **/build/
 **/.vite/
+/frontend/package-lock.json
 
 # Python and ETL
 **/__pycache__/
