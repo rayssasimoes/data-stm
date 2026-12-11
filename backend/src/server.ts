@@ -9,6 +9,7 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import { pool } from "./db";
+import { apiCache } from "./middlewares/cache";
 import { politicosRouter } from "./routes/politicos";
 import { materiasRouter } from "./routes/materias";
 import { obrasRouter } from "./routes/obras";
@@ -85,12 +86,22 @@ app.get("/", (_req, res) => {
   res.json({
     projeto: "API DataSTM",
     rotas_disponiveis: [
+      "/ping",
       "/health",
       "/api/politicos",
-      "/api/politicos/:id",
+      "/api/politicos/:identificador",
       "/api/materias",
       "/api/obras",
     ],
+  });
+});
+
+// Endpoint leve de keep-alive (fora do rate-limit e sem consultar o PostgreSQL/Neon)
+app.get("/ping", (_req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.status(200).json({
+    ok: true,
+    timestamp: new Date().toISOString(),
   });
 });
 
@@ -133,9 +144,11 @@ const apiLimiter = rateLimit({
 
 app.use("/api", apiLimiter);
 
-app.use("/api/politicos", politicosRouter);
-app.use("/api/materias", materiasRouter);
-app.use("/api/obras", obrasRouter);
+const cacheLeituraApi = apiCache();
+
+app.use("/api/politicos", cacheLeituraApi, politicosRouter);
+app.use("/api/materias", cacheLeituraApi, materiasRouter);
+app.use("/api/obras", cacheLeituraApi, obrasRouter);
 
 app.use("/api", (_req, res) => {
   res.status(404).json({ erro: "Rota da API não encontrada." });
